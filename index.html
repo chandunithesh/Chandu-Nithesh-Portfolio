@@ -619,7 +619,7 @@
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
             gap: 20px;
         }
 
@@ -629,6 +629,8 @@
             position: relative;
             overflow: hidden;
             transition: all 0.35s;
+            display: flex;
+            flex-direction: column;
         }
 
         .project-card::before {
@@ -684,7 +686,12 @@
             color: rgba(255,255,255,0.25);
         }
 
-        .project-body { padding: 22px; }
+        .project-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
 
         .project-body h3 {
             font-family: 'Orbitron', monospace;
@@ -715,7 +722,11 @@
             background: rgba(0,212,255,0.05);
         }
 
-        .project-links { display: flex; gap: 16px; }
+        .project-links {
+            display: flex;
+            gap: 16px;
+            margin-top: auto;
+        }
 
         .project-link {
             font-family: Times New Roman, serif;
@@ -1182,8 +1193,9 @@
         @media (max-width: 768px) {
             .nav-links { display: none; }
             #mobile-menu-button { display: block; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .achievements-grid { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .certs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .achievements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .contact-info-grid { grid-template-columns: 1fr; }
             .hero-stats { flex-direction: column; align-items: center; }
             .about-panel { padding: 28px; }
@@ -1194,6 +1206,8 @@
         @media (max-width: 480px) {
             .skills-grid { grid-template-columns: repeat(2, 1fr); }
             .certs-grid { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .achievements-grid { grid-template-columns: 1fr; }
         }
 
         /* ============ SCROLL ANIMATIONS ============ */
@@ -1716,6 +1730,32 @@
                         </div>
                         <div class="project-links">
                             <a href="https://ip-intelligence-45.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link" style="color:#ff0080;">
+                                <i class="fas fa-external-link-alt"></i> LIVE DEPLOY
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 12 -->
+                <div class="project-card fade-in" style="--card-accent:#ff0040;">
+                    <div class="project-banner" style="background:linear-gradient(135deg,#1a0005,#2d000a);">
+                        <div class="project-mission-id">MISSION-012</div>
+                        <i class="fas fa-project-diagram" style="color:#ff0040;"></i>
+                    </div>
+                    <div class="project-body">
+                        <h3>FSM</h3>
+                        <p>A full-stack web application with a React frontend and API integrations,
+                             powered by Appian backend services.
+                            
+                             demonstrates the ability to build enterprise-grade applications with modern frontend frameworks and backend platforms.
+                            </p>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">API Integration</span>
+                            <span class="project-tag">Appian</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://fsm-6eoc6t03z-chandu-nitheshs-projects.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link" style="color:#ff0040;">
                                 <i class="fas fa-external-link-alt"></i> LIVE DEPLOY
                             </a>
                         </div>
